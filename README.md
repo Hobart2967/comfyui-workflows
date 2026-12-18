@@ -1,10 +1,20 @@
 # Hobart's Comfy Flows.
 
-Custom Nodes required:
+## ComfyUI extensions used by the workflows
 
-```
-git clone https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes
-```
+The following custom-node extensions are referenced by the non-ignored workflow and preset JSON files in this repository.
+
+| Extension | Used by / purpose | Nodes referenced | Project |
+|---|---|---|---|
+| Comfyroll Custom Nodes | 3D output-path construction and the text-to-image LoRA stack; `Presets/3D/Pixal3D/ImageTo3D.json`, `Presets/3D/Trellis2/ImageTo3D.json`, `Presets/Image/TextToImage.json` | `CR Integer To String`, `CR LoRA Stack`, `CR Apply LoRA Stack` | [GitHub](https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes) |
+| ComfyUI External Workflows | Loads referenced preset/sub-workflow graphs from the main workflows and other presets; `Workflows/**/*.json`, `Presets/**/*.json` | `ExternalWorkflow::…` | [GitHub](https://github.com/Hobart2967/ComfyUI-ExternalWorkflows) |
+| ComfyUI-GGUF | GGUF checkpoint loader presets for FLUX.2 Klein and Z-Image Turbo; `Presets/Loaders/GGUF-Loader.json` and its checkpoint presets | `UnetLoaderGGUF`, `CLIPLoaderGGUF` | [GitHub](https://github.com/city96/ComfyUI-GGUF) |
+| ComfyUI-JNodes | Model passthrough in text-to-image and output-directory lookup in rigged text-to-3D workflows | `JNodes_ModelInOut`, `JNodes_GetOutputDirectory` | [GitHub](https://github.com/JaredTherriault/ComfyUI-JNodes) |
+| ComfyUI-MieNodes | Resolves input mesh paths for rigged image-to-3D workflows | `GetAbsolutePath\|Mie` | [GitHub](https://github.com/MieMieeeee/ComfyUI-MieNodes) |
+| comfyui-sg-nodes | Orders the rigging workflow after the mesh-generation step | `WaitForPassthrough` | [GitHub](https://github.com/sebagallo/comfyui-sg-nodes) |
+| ComfyUI Make-It-Animatable | Auto-rigs generated 3D meshes in workflows with rigging enabled | `MakeItAnimatableRig` | [GitHub](https://github.com/speige/ComfyUI_Make-It-Animatable) |
+
+Other node types in these files—including native TRELLIS.2/Pixal3D, MoGe, mesh processing, image, and sampling nodes—are provided by ComfyUI itself and are not separate extensions.
 
 ## Models and files used by the workflows
 
