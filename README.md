@@ -5,3 +5,68 @@ Custom Nodes required:
 ```
 git clone https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes
 ```
+
+## Models and files used by the workflows
+
+This inventory covers the workflow and preset JSON files in `Workflows/`, `Presets/`, and `3rdParty/`. Files under the git-ignored `wip/` directory are intentionally excluded. Checkpoint and loader presets provide alternatives; they are not all loaded at the same time. Sizes are rounded to decimal GB; local sizes are used where the repository does not record an upstream source.
+
+**Total storage for all listed model files:** approximately **114.31 GB (106.45 GiB)**, with shared files counted once. This includes optional checkpoint preset alternatives and generic loader defaults; it is not the minimum needed to run one workflow. The total excludes local input images.
+
+### Diffusion models and checkpoints
+
+| Used for / workflows | Size | Workflow filename | Exact download |
+|---|---:|---|---|
+| Diffusion for the Pixal3D image-to-3D branch; `Workflows/3D/Pixal3D/*`, `Presets/3D/Pixal3D/ImageTo3D.json`, `3rdParty/PixelArtistry_Pixal3D_native.json` | 11.00 GB | `pixal3d_bf16.safetensors` | [Download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_bf16.safetensors) |
+| Diffusion for the TRELLIS.2 image-to-3D branch; `Workflows/3D/Trellis2/*`, `Presets/3D/Trellis2/ImageTo3D.json`, `3rdParty/PixelArtistry_Trellis2_native.json` | 5.25 GB | `trellis_2_int8_convrot.safetensors` | [Download](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) |
+| Checkpoint used by text-to-image and text-to-3D; `Workflows/Image/TextToImage.json`, `Workflows/3D/*/T-2-3D*.json`, `Presets/Checkpoints/Juggernaut XL-v9.json` | 7.11 GB | `Juggernaut-XL_v9_RunDiffusionPhoto_v2_RunDiffusion_Juggernaut-XL-v9.safetensors` | [Download](https://huggingface.co/RunDiffusion/Juggernaut-XL-v9/resolve/main/Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors) |
+| Checkpoint for the Krea2 Turbo text-to-image branch; `Workflows/Image/TextToImage.json`, `Presets/Checkpoints/Krea2 Turbo.json` | 13.14 GB | `krea2_turbo_fp8_scaled.safetensors` | [Download](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_fp8_scaled.safetensors) |
+| Optional checkpoint preset: `Presets/Checkpoints/Krea2 Raw.json` | 13.14 GB | `krea2_raw_fp8_scaled.safetensors` | [Download](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_raw_fp8_scaled.safetensors) |
+| Optional checkpoint preset: `Presets/Checkpoints/MOSS Image Base.json` (local name includes `MOSS Image`) | 5.41 GB | `moss_image_base_int8_convrot_MOSS Image.safetensors` | [Download](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_base_int8_convrot.safetensors) |
+| Optional checkpoint preset: `Presets/Checkpoints/MOSS Image SFT.json` (local name includes `MOSS Image`) | 5.41 GB | `moss_image_sft_int8_convrot_MOSS Image.safetensors` | [Download](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors) |
+| Optional checkpoint preset: `Presets/Checkpoints/Qwen-Image-Turbo 2.1.json` | 7.26 GB | `qwen_image_2.1_turbo_int8_convrot.safetensors` | [Download](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors) |
+| Optional checkpoint preset: `Presets/Checkpoints/Pony Diffusion V6 XL NSFW.json` | 6.94 GB | `v6.safetensors` | [Direct download](https://civitai.com/api/download/models/290640?fileId=228616) |
+| Optional checkpoint preset: `Presets/Checkpoints/Flux.2_Klein_4B.json` (local filename is a descriptive alias) | 2.60 GB | `flux-2-klein-4b-Q4_K_M_Unsloth - FLUX.2-Klein-4B-GGUF (Distilled).gguf` | [Download](https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf) |
+| Optional checkpoint preset: `Presets/Checkpoints/Z-Image_Turbo_Q4_K.json` | 3.86 GB | `z_image_turbo-Q4_K.gguf` | [Download](https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q4_K.gguf) |
+| Optional checkpoint preset: `Presets/Checkpoints/Z-Image_Turbo_Q6_K.json` | 5.39 GB | `z-image-turbo-Q6_K.gguf` | [Download](https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q6_K.gguf) |
+
+### Text encoders
+
+| Used for / workflows | Size | Workflow filename | Exact download |
+|---|---:|---|---|
+| Krea2 Turbo/Raw and Qwen Image Turbo 2.1 checkpoint presets | 5.24 GB | `qwen3vl_4b_fp8_scaled.safetensors` | [Download](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors) |
+| MOSS Image Base/SFT checkpoint presets | 7.34 GB | `qwen3.5_9b_w4a8_gptq.safetensors` | [Download](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors) |
+| FLUX.2 Klein and Z-Image Turbo checkpoint presets | 8.04 GB | `qwen_3_4b.safetensors` | [FLUX.2 Klein download](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors) · [Z-Image Turbo download](https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors) |
+| Generic loader preset CLIP selection | 0.34 GB | `fluxVaeSft_aeSft_Flux vae.sft.safetensors` | Upstream source not documented; local default |
+
+### VAE
+
+| Used for / workflows | Size | Workflow filename | Exact download |
+|---|---:|---|---|
+| Pixal3D and TRELLIS.2 image-to-3D workflows; shape decoding | 1.10 GB | `trellis_2_shape_vae_bf16.safetensors` | [Download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) |
+| Pixal3D and TRELLIS.2 image-to-3D workflows; texture decoding | 0.95 GB | `trellis_2_texture_vae_bf16.safetensors` | [Download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_texture_vae_bf16.safetensors) |
+| Krea2 Turbo/Raw checkpoint presets | 0.25 GB | `qwen_image_vae.safetensors` | [Download](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors) |
+| Qwen Image Turbo 2.1 checkpoint preset | 0.68 GB | `qwen_image_2.1_vae_bf16.safetensors` | [Download](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors) |
+| MOSS Image Base/SFT checkpoint presets | 0.25 GB | `flux2-vae_small.safetensors` | [Download](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae_small.safetensors) |
+| FLUX.2 Klein checkpoint preset | 0.34 GB | `flux2-vae.safetensors` | [Download](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/main/split_files/vae/flux2-vae.safetensors) |
+| Generic loader preset VAE default | 0.17 GB | `diffusion_pytorch_model.safetensors` | Upstream source not documented; local default |
+| Z-Image Turbo Q4/Q6 checkpoint presets | 0.34 GB | `ae.safetensors` | [Download](https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/vae/ae.safetensors) |
+
+### CLIP Vision
+
+| Used for / workflows | Size | Workflow filename | Exact download |
+|---|---:|---|---|
+| Image conditioning in Pixal3D and TRELLIS.2 image-to-3D workflows | 1.22 GB | `dino_v3_L_naf_fp32.safetensors` | [Download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) |
+
+### Geometry estimation
+
+| Used for / workflows | Size | Workflow filename | Exact download |
+|---|---:|---|---|
+| MoGe-2 geometry and normal estimation in Pixal3D/TRELLIS.2 image-to-3D workflows | 0.66 GB | `moge_2_vitl_normal_fp16.safetensors` | [Download](https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors) |
+
+### Background removal
+
+| Used for / workflows | Size | Workflow filename | Exact download |
+|---|---:|---|---|
+| Remove Background workflow and Pixal3D/TRELLIS.2 image-to-3D workflows. The TRELLIS.2 preset uses a legacy local name for these BiRefNet weights. | 0.88 GB | `birefnet.safetensors` / `SDXL 1.0_\General_BiRefNet Background Removal.safetensors` | [Download](https://huggingface.co/fashn-ai/BiRefNet/resolve/main/birefnet.safetensors) |
+
+The generic loader defaults without documented upstream sources are included in the export; their displayed sizes are from the local files.
