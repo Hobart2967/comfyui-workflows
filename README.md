@@ -1,5 +1,31 @@
 # Hobart's Comfy Flows.
 
+## Repository contents
+
+The tracked graphs are organized as reusable presets, complete workflows, and third-party/native examples.
+
+| Area | Contents |
+|---|---|
+| `Workflows/` | End-to-end image and 3D workflows. The 3D graphs support Pixal3D and TRELLIS.2, with optional text-to-image and Make-It-Animatable rigging branches. |
+| `Presets/` | Reusable subgraphs for image generation, background removal, multiview generation, checkpoint/loaders, 3D generation, rigging, PBR materials, and texturing. |
+| `3rdParty/` | Native or community-sourced example graphs, including PixelArtistry, UltraTex, and Stable Audio. |
+| `wip/` | Local work-in-progress graphs. This directory is intentionally excluded from documentation and model inventories. |
+
+### Workflow overview
+
+| Workflow or preset area | What it does |
+|---|---|
+| [Pixal3D](Presets/3D/Pixal3D/) | Generates 3D meshes from a single image or 1x4 / 2x3 multiview layouts, with optional rigging workflows. |
+| [TRELLIS.2](Presets/3D/Trellis2/) | Generates 3D meshes from an image or text prompt and can feed the result into Make-It-Animatable. |
+| [Hunyuan3D-v2.1](Presets/3D/Hunyuan3D-v2.1/) | Converts an image to a mesh and an optional PBR-textured 3D model. |
+| [UltraTex](Presets/3D/Ultratex/) | Textures a mesh with albedo and packed metallic/roughness maps from a reference image. |
+| [Stable Material](Presets/3D/Materials/StableMaterial/) | Generates tileable or standard PBR basecolor, normal, height, roughness, and metallic maps from text prompts. |
+| [Make-It-Animatable](Presets/3D/MakeItAnimatable/) | Adds automatic rigging to generated meshes. |
+| [Image](Presets/Image/) | Provides text-to-image, background removal, and Stable Zero123 multiview generation subgraphs. |
+| [Stable Audio](3rdParty/AudioStable/) | Generates MP3 audio from a text prompt with Stable Audio Open. |
+| [Checkpoint presets](Presets/Checkpoints/) | Supplies alternative image-generation checkpoints, including FLUX.2 Klein, Juggernaut XL, Krea2, MOSS Image, Qwen Image, Pony Diffusion, and Z-Image Turbo. |
+| [Loader presets](Presets/Loaders/) | Provides unified standard-model, GGUF, and dual-CLIP loading subgraphs. |
+
 ## ComfyUI extensions used by the workflows
 
 The following custom-node extensions are referenced by the non-ignored workflow and preset JSON files in this repository.
@@ -7,10 +33,12 @@ The following custom-node extensions are referenced by the non-ignored workflow 
 | Extension | Used by / purpose | Nodes referenced | Project |
 |---|---|---|---|
 | Comfyroll Custom Nodes | 3D output-path construction and the text-to-image LoRA stack; `Presets/3D/Pixal3D/ImageTo3D.json`, `Presets/3D/Trellis2/ImageTo3D.json`, `Presets/Image/TextToImage.json` | `CR Integer To String`, `CR LoRA Stack`, `CR Apply LoRA Stack` | [GitHub](https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes) |
+| comfyui-stable-materials | Generates tileable PBR material maps from text prompts; `Presets/3D/Materials/StableMaterial/TextToPBR.json` | `LoadStableMaterials`, `StableMaterialsGenerate` | [GitHub](https://github.com/P5ina/comfyui-stable-materials) |
 | ComfyUI External Workflows | Loads referenced preset/sub-workflow graphs from the main workflows and other presets; including Hunyuan3D-v2.1 and UltraTex; `Workflows/**/*.json`, `Presets/**/*.json` | `ExternalWorkflow::…` | [GitHub](https://github.com/Hobart2967/ComfyUI-ExternalWorkflows) |
 | ComfyUI-GGUF | GGUF checkpoint loader presets for FLUX.2 Klein and Z-Image Turbo; `Presets/Loaders/GGUF-Loader.json` and its checkpoint presets | `UnetLoaderGGUF`, `CLIPLoaderGGUF` | [GitHub](https://github.com/city96/ComfyUI-GGUF) |
 | ComfyUI-JNodes | Model passthrough in text-to-image and output-directory lookup in rigged text-to-3D workflows | `JNodes_ModelInOut`, `JNodes_GetOutputDirectory` | [GitHub](https://github.com/JaredTherriault/ComfyUI-JNodes) |
 | ComfyUI-MieNodes | Resolves input mesh paths for rigged image-to-3D workflows | `GetAbsolutePath\|Mie` | [GitHub](https://github.com/MieMieeeee/ComfyUI-MieNodes) |
+| Stable Zero123 custom nodes | Generates multiview images from a square input image; `Presets/Image/ImageToMultiview.json` | `Stablezero123` | [GitHub](https://github.com/deroberon/stablezero123-comfyui) |
 | comfyui-sg-nodes | Orders the rigging workflow after the mesh-generation step | `WaitForPassthrough` | [GitHub](https://github.com/sebagallo/comfyui-sg-nodes) |
 | ComfyUI Make-It-Animatable | Auto-rigs generated 3D meshes in workflows with rigging enabled | `MakeItAnimatableRig` | [GitHub](https://github.com/speige/ComfyUI_Make-It-Animatable) |
 | ComfyUI native Hunyuan3D / UltraTex subgraphs | Hunyuan3D-v2.1 mesh generation and UltraTex PBR texturing are shipped as tracked workflow subgraphs; no additional custom-node extension is declared for these graphs | Hunyuan3D-v2.1 and UltraTex subgraph nodes | [ComfyUI Hunyuan3D template](https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged) · [UltraTex](https://huggingface.co/Comfy-Org/UltraTex) |
@@ -19,7 +47,7 @@ Other node types in these files—including native TRELLIS.2/Pixal3D, MoGe, mesh
 
 ### Zero123Plus custom node
 
-[StableZero123](https://github.com/deroberon/stablezero123-comfyui) generates multiple views from a single square input image. It is not currently used by the tracked workflows. A future subflow may add automatic resolution around this node; that is not implemented yet.
+[StableZero123](https://github.com/deroberon/stablezero123-comfyui) generates multiple views from a single square input image. It is used by [Presets/Image/ImageToMultiview.json](Presets/Image/ImageToMultiview.json).
 
 Before using the node, download both Hugging Face repositories **in full**, each into its own dedicated local folder. Preserve each repository's directory structure; do not distribute individual files across the usual model folders. For example, using the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli):
 
@@ -36,13 +64,14 @@ The pipeline includes executable Python code, so only use a source you trust. Th
 
 This inventory covers the workflow and preset JSON files in `Workflows/`, `Presets/`, and `3rdParty/`. Files under the git-ignored `wip/` directory are intentionally excluded. Checkpoint and loader presets provide alternatives; they are not all loaded at the same time. Sizes are rounded to decimal GB; local sizes are used where the repository does not record an upstream source.
 
-**Total storage for all listed model files:** approximately **144.85 GB (134.89 GiB)**, with shared files counted once. This includes optional checkpoint preset alternatives and generic loader defaults; it is not the minimum needed to run one workflow. The total excludes local input images and alternative full-precision files.
+**Total storage for all listed model files:** approximately **157.21 GB (146.41 GiB)**, with shared files counted once. This includes optional checkpoint preset alternatives, generic loader defaults, and the StableMaterials repository; it is not the minimum needed to run one workflow. The total excludes local input images, Zero123Plus repositories, and alternative full-precision UltraTex files.
 
 ### Diffusion models and checkpoints
 
 | Used for / workflows | Size | Workflow filename | Exact download |
 |---|---:|---|---|
 | Diffusion for the Pixal3D image-to-3D branch; `Workflows/3D/Pixal3D/*`, `Presets/3D/Pixal3D/ImageTo3D.json`, `3rdParty/PixelArtistry_Pixal3D_native.json` | 11.00 GB | `pixal3d_bf16.safetensors` | [Download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_bf16.safetensors) |
+| StableMaterials text-to-PBR preset; `Presets/3D/Materials/StableMaterial/TextToPBR.json` | 12.36 GB | `gvecchio/StableMaterials` repository | [Download repository](https://huggingface.co/gvecchio/StableMaterials) |
 | Diffusion for the TRELLIS.2 image-to-3D branch; `Workflows/3D/Trellis2/*`, `Presets/3D/Trellis2/ImageTo3D.json`, `3rdParty/PixelArtistry_Trellis2_native.json` | 5.25 GB | `trellis_2_int8_convrot.safetensors` | [Download](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) |
 | Pixal3D multiview image-to-3D branch; `Presets/3D/Pixal3D/ImageTo3D-Multiview.json`, `Presets/3D/Pixal3D/ImageTo3D-Multiview-2x3.json` | 5.20 GB | `pixal3d_multiview_int8_convrot.safetensors` | [Download](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_multiview_int8_convrot.safetensors) |
 | Hunyuan3D-v2.1 mesh generation; `Presets/3D/Hunyuan3D-v2.1/ImageTo3D.json`, `Presets/3D/Hunyuan3D-v2.1/ImageToMesh.json` | 6.86 GB | `hunyuan_3d_v2.1.safetensors` | [Download](https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged/resolve/main/hunyuan_3d_v2.1.safetensors) |
@@ -120,6 +149,8 @@ The generic loader defaults without documented upstream sources are included in 
 | Pixal3D, TRELLIS.2, Hunyuan3D-v2.1, MoGe, and Stable Audio model repositories | [Comfy-Org on Hugging Face](https://huggingface.co/Comfy-Org), with Stable Audio files under the [stable-audio-open-1.0_repackaged repository](https://huggingface.co/Comfy-Org/stable-audio-open-1.0_repackaged) |
 | UltraTex paper and implementation | [UltraTex on arXiv](https://arxiv.org/abs/2609.23169), [UltraTex source project](https://github.com/yiboz2001/UltraTex), and [Comfy-Org UltraTex weights](https://huggingface.co/Comfy-Org/UltraTex) |
 | Hunyuan3D-v2.1 weights | [Comfy-Org Hunyuan3D 2.1 repackaged](https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged) |
+| StableMaterials PBR generation | [gvecchio/StableMaterials](https://huggingface.co/gvecchio/StableMaterials) and [comfyui-stable-materials](https://github.com/P5ina/comfyui-stable-materials) |
+| Zero123Plus multiview generation | [sudo-ai/zero123plus-v1.2](https://huggingface.co/sudo-ai/zero123plus-v1.2), [sudo-ai/zero123plus-pipeline](https://huggingface.co/sudo-ai/zero123plus-pipeline), and [stablezero123-comfyui](https://github.com/deroberon/stablezero123-comfyui) |
 | Stable Audio T5 text encoder | [ComfyUI-Wiki T5 base](https://huggingface.co/ComfyUI-Wiki/t5-base) |
 | Character turnaround-sheet inputs | [ComfyUI workflow templates turnaround-sheet example](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_google_nano_banana_create_turnaround_sheet.json) |
 | Background removal weights | [fashn-ai/BiRefNet](https://huggingface.co/fashn-ai/BiRefNet) |
